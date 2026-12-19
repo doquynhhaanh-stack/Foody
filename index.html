@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOOD ĐY — Khám phá & Review Quán Ăn TP.HCM</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins (tiêu đề) & Roboto (nội dung) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        peach: '#F4A582',
+                        'peach-dark': '#e58e67',
+                        cream: '#FFF4E6',
+                        'cream-soft': '#FFFBF5',
+                        brown: '#8D6E63',
+                        'brown-dark': '#3E2723',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #FFF4E6;
+            color: #3E2723;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Thanh cuộn tinh tế */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF4E6; }
+        ::-webkit-scrollbar-thumb { background: #F4A582; border-radius: 9999px; }
+        /* Hiệu ứng chuyển động nhẹ */
+        .card-hover {
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(141, 110, 99, 0.16);
+        }
+        /* Toast notification */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-anim { animation: slideUp 0.25s ease-out forwards; }
+        /* Modal animation */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-anim { animation: fadeInScale 0.2s ease-out forwards; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ================= NAVBAR THỐNG NHẤT ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-peach/30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-peach text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-utensils text-lg"></i>
+                    </div>
+                    <div class="text-left leading-tight">
+                        <span class="font-heading font-extrabold text-xl md:text-2xl tracking-tight text-brown-dark">FOOD <span class="text-peach-dark">ĐY</span></span>
+                        <span class="hidden sm:block text-[10px] font-medium text-brown tracking-wider uppercase">Review Ẩm Thực TP.HCM</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+                    <!-- Rendered dynamically -->
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Favorites Button -->
+                    <button onclick="openFavoritesModal()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cream hover:bg-peach/20 text-brown-dark font-medium text-sm transition-colors border border-peach/40">
+                        <i class="fa-solid fa-heart text-peach-dark"></i>
+                        <span class="hidden sm:inline">Yêu thích</span>
+                        <span id="fav-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-peach-dark text-white text-xs font-bold">0</span>
+                    </button>
+
+                    <!-- Mobile Hamburger -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-cream text-brown-dark hover:bg-peach/20 transition-colors" aria-label="Mở menu">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-peach/20 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <!-- Rendered dynamically -->
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-1">
+        <!-- TRANG CHỦ (HOME) -->
+        <section id="view-home" class="page-view">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden bg-gradient-to-br from-[#FFE5D4] via-cream to-[#FDEBD0] border-b border-peach/25">
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-peach/25 blur-3xl"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-200/40 blur-3xl"></div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+                    <div class="grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 text-center lg:text-left">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 text-brown text-xs sm:text-sm font-medium shadow-sm mb-5 border border-peach/30">
+                                <i class="fa-solid fa-sparkles text-peach-dark"></i>
+                                Dự án Nhóm FOOD ĐY — Lớp 11.3
+                            </span>
+                            <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-brown-dark leading-tight mb-4">
+                                Ăn gì hôm nay?<br>
+                                Có <span class="text-peach-dark">FOOD ĐY</span> lo!
+                            </h1>
+                            <p class="text-brown text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                                Khám phá hơn 40 quán ăn ngon nhất Sài Gòn theo 5 nền ẩm thực. Lọc nhanh theo quận, ngân sách, không gian quán, chỗ đậu xe và đọc đánh giá chân thực từ cộng đồng.
+                            </p>
+
+                            <!-- Quick Search Bar on Home -->
+                            <form onsubmit="handleHomeSearch(event)" class="max-w-xl mx-auto lg:mx-0 flex flex-col sm:flex-row gap-2.5 bg-white p-2 rounded-2xl shadow-md border border-peach/30">
+                                <div class="flex-1 flex items-center gap-2.5 px-3">
+                                    <i class="fa-solid fa-magnifying-glass text-peach-dark"></i>
+                                    <input id="home-search-input" type="text" placeholder="Tìm tên quán, địa chỉ, món (vd: dimsum, sushi, phở...)" class="w-full py-2.5 text-sm sm:text-base bg-transparent outline-none text-brown-dark placeholder:text-brown/60">
+                                </div>
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-peach hover:bg-peach-dark text-white font-heading font-semibold text-sm sm:text-base transition-colors shadow-sm whitespace-nowrap">
+                                    Tìm quán ngay
+                                </button>
+                            </form>
+
+                            <div class="mt-5 flex flex-wrap justify-center lg:justify-start gap-2 text-xs text-brown">
+                                <span class="py-1">Gợi ý nhanh:</span>
+                                <button onclick="quickSearch('Dimsum')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-peach hover:text-white transition-colors border border-peach/30">Dimsum</button>
+                                <button onclick="quickSearch('Sushi')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-peach hover:text-white transition-colors border border-peach/30">Sushi</button>
+                                <button onclick="quickSearch('Phở')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-peach hover:text-white transition-colors border border-peach/30">Phở</button>
+                                <button onclick="quickSearch('Tokbokki')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-peach hover:text-white transition-colors border border-peach/30">Tokbokki</button>
+                                <button onclick="quickSearch('Bít tết')" class="px-3 py-1 rounded-full bg-white/80 hover:bg-peach hover:text-white transition-colors border border-peach/30">Bít tết</button>
+                            </div>
+                        </div>
+
+                        <!-- Visual Card Collage -->
+                        <div class="lg:col-span-5 hidden sm:grid grid-cols-2 gap-4">
+                            <div class="space-y-4 mt-8">
+                                <div class="rounded-2xl overflow-hidden shadow-lg bg-white p-2">
+                                    <img src="https://images.unsplash.com/photo-1582878836629-29b7ad1cdc43?auto=format&fit=crop&w=600&q=80" alt="Ẩm thực Việt" class="w-full h-36 object-cover rounded-xl" onerror="handleImgError(this, 'Việt Nam')">
+                                    <p class="text-xs font-heading font-semibold text-center mt-2 text-brown-dark">Cơm nhà Việt Nam</p>
+                                </div>
+                                <div class="rounded-2xl overflow-hidden shadow-lg bg-white p-2">
+                                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80" alt="Dimsum Trung Hoa" class="w-full h-32 object-cover rounded-xl" onerror="handleImgError(this, 'Trung Hoa')">
+                                    <p class="text-xs font-heading font-semibold text-center mt-2 text-brown-dark">Dimsum Hồng Kông</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="rounded-2xl overflow-hidden shadow-lg bg-white p-2">
+                                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80" alt="Sushi Nhật Bản" class="w-full h-36 object-cover rounded-xl" onerror="handleImgError(this, 'Nhật Bản')">
+                                    <p class="text-xs font-heading font-semibold text-center mt-2 text-brown-dark">Sushi Nhật Bản</p>
+                                </div>
+                                <div class="rounded-2xl overflow-hidden shadow-lg bg-white p-2">
+                                    <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80" alt="Ẩm thực Hàn Quốc" class="w-full h-32 object-cover rounded-xl" onerror="handleImgError(this, 'Hàn Quốc')">
+                                    <p class="text-xs font-heading font-semibold text-center mt-2 text-brown-dark">BBQ Hàn Quốc</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cách FOOD ĐY hoạt động -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="font-heading font-bold text-2xl sm:text-3xl text-brown-dark mb-2">Cách FOOD ĐY hoạt động</h2>
+                    <p class="text-brown text-sm sm:text-base">Chỉ với 3 bước đơn giản để tìm ra quán ăn ưng ý nhất tại TP.HCM</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-peach/20 text-center card-hover">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-peach/20 text-peach-dark flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <h3 class="font-heading font-semibold text-lg mb-2">1. Chọn nền ẩm thực</h3>
+                        <p class="text-brown text-sm leading-relaxed">Chọn nhanh Việt Nam, Nhật Bản, Trung Hoa, Hàn Quốc hoặc Ẩm thực khác trên thanh menu.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-peach/20 text-center card-hover">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-peach/20 text-peach-dark flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h3 class="font-heading font-semibold text-lg mb-2">2. Lọc đúng nhu cầu</h3>
+                        <p class="text-brown text-sm leading-relaxed">Kết hợp đồng thời bộ lọc Quận, Ngân sách, Không gian quán và Chỗ đậu xe (logic AND).</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-peach/20 text-center card-hover">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-peach/20 text-peach-dark flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h3 class="font-heading font-semibold text-lg mb-2">3. Xem & Đánh giá</h3>
+                        <p class="text-brown text-sm leading-relaxed">Lưu quán yêu thích, xem chi tiết món best-seller và để lại chấm điểm 5 sao cùng bình luận.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh mục 5 nền ẩm thực -->
+            <div class="bg-white/60 border-y border-peach/20 py-12 md:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+                        <div>
+                            <h2 class="font-heading font-bold text-2xl sm:text-3xl text-brown-dark mb-1">Khám phá 5 nền ẩm thực</h2>
+                            <p class="text-brown text-sm sm:text-base">Hơn 40 quán ăn được chọn lọc kỹ lưỡng tại TP.HCM</p>
+                        </div>
+                    </div>
+                    <div id="home-categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gợi ý quán ăn nổi bật trong tuần -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-peach-dark font-semibold text-xs uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-fire"></i> Top Rating Tuần Này
+                        </span>
+                        <h2 class="font-heading font-bold text-2xl sm:text-3xl text-brown-dark">Gợi ý quán ăn nổi bật</h2>
+                    </div>
+                    <button onclick="navigateTo('all')" class="text-sm font-medium text-peach-dark hover:underline flex items-center gap-1.5 self-start sm:self-auto">
+                        Xem tất cả quán <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+                <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANG DANH SÁCH QUÁN (DÙNG CHUNG CHO 5 NỀN ẨM THỰC & TẤT CẢ) -->
+        <section id="view-list" class="page-view hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+                <!-- Category Banner Header -->
+                <div id="list-header" class="rounded-3xl bg-gradient-to-r from-[#FFE5D4] to-[#FFF0DE] p-6 sm:p-8 mb-6 border border-peach/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <button onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs font-medium text-brown hover:text-peach-dark mb-2">
+                            <i class="fa-solid fa-arrow-left"></i> Về trang chủ
+                        </button>
+                        <h1 id="list-title" class="font-heading font-bold text-2xl sm:text-4xl text-brown-dark mb-1">Ẩm thực Việt Nam</h1>
+                        <p id="list-subtitle" class="text-brown text-sm sm:text-base">Khám phá các quán ăn ngon chuẩn vị</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/80 px-4 py-2.5 rounded-2xl border border-peach/30 self-start md:self-auto">
+                        <i class="fa-solid fa-store text-peach-dark"></i>
+                        <span id="list-result-count" class="font-heading font-bold text-brown-dark">0</span>
+                        <span class="text-sm text-brown">quán phù hợp</span>
+                    </div>
+                </div>
+
+                <!-- Bộ lọc tổng hợp (Logic AND) -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-peach/25 mb-8 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <!-- Search -->
+                        <div class="md:col-span-5 relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-peach-dark text-sm"></i>
+                            <input id="filter-search" oninput="applyFilters()" type="text" placeholder="Tìm tên quán, địa chỉ, món best-seller..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream/60 border border-peach/30 focus:border-peach-dark focus:ring-2 focus:ring-peach/30 outline-none text-sm text-brown-dark placeholder:text-brown/60">
+                        </div>
+                        <!-- District -->
+                        <div class="md:col-span-2">
+                            <select id="filter-district" onchange="applyFilters()" class="w-full px-3 py-2.5 rounded-xl bg-cream/60 border border-peach/30 focus:border-peach-dark outline-none text-sm text-brown-dark">
+                                <option value="all">📍 Tất cả quận</option>
+                                <option value="Quận 1">Quận 1</option>
+                                <option value="Quận 3">Quận 3</option>
+                                <option value="Quận 5">Quận 5</option>
+                                <option value="Quận 7">Quận 7</option>
+                                <option value="Quận 8">Quận 8</option>
+                                <option value="Gò Vấp">Gò Vấp</option>
+                                <option value="Tân Phú">Tân Phú</option>
+                                <option value="Thủ Đức">Thủ Đức</option>
+                                <option value="Nhiều chi nhánh">Nhiều chi nhánh</option>
+                            </select>
+                        </div>
+                        <!-- Price -->
+                        <div class="md:col-span-2">
+                            <select id="filter-price" onchange="applyFilters()" class="w-full px-3 py-2.5 rounded-xl bg-cream/60 border border-peach/30 focus:border-peach-dark outline-none text-sm text-brown-dark">
+                                <option value="all">💰 Mọi mức giá</option>
+                                <option value="25k–50k">25k–50k</option>
+                                <option value="50k–70k">50k–70k</option>
+                                <option value="70k–100k">70k–100k</option>
+                                <option value="100k–200k">100k–200k</option>
+                                <option value="200k+">200k+</option>
+                            </select>
+                        </div>
+                        <!-- Space -->
+                        <div class="md:col-span-2">
+                            <select id="filter-space" onchange="applyFilters()" class="w-full px-3 py-2.5 rounded-xl bg-cream/60 border border-peach/30 focus:border-peach-dark outline-none text-sm text-brown-dark">
+                                <option value="all">🏠 Mọi không gian</option>
+                                <option value="Trong nhà">Trong nhà</option>
+                                <option value="Ngoài trời">Ngoài trời</option>
+                                <option value="Sang trọng">Sang trọng</option>
+                                <option value="Mộc mạc">Mộc mạc</option>
+                                <option value="Hoài cổ">Hoài cổ</option>
+                                <option value="Hiện đại">Hiện đại</option>
+                                <option value="Ấm cúng">Ấm cúng</option>
+                                <option value="Đường phố">Đường phố</option>
+                            </select>
+                        </div>
+                        <!-- Reset -->
+                        <div class="md:col-span-1">
+                            <button onclick="resetFilters()" title="Xóa bộ lọc" class="w-full h-full min-h-[42px] px-3 py-2.5 rounded-xl bg-cream hover:bg-peach hover:text-white text-brown-dark border border-peach/30 text-sm font-medium transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span class="md:hidden">Đặt lại bộ lọc</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Cuisine Switcher inside All view -->
+                    <div id="cuisine-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Restaurant Grid -->
+                <div id="restaurant-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-peach/50">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-cream flex items-center justify-center text-peach-dark text-2xl mb-4">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-lg text-brown-dark mb-1">Không tìm thấy quán ăn phù hợp</h3>
+                    <p class="text-brown text-sm mb-5">Thử thay đổi từ khóa hoặc đặt lại bộ lọc để xem nhiều gợi ý hơn nhé!</p>
+                    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-peach hover:bg-peach-dark text-white font-medium text-sm transition-colors">
+                        Đặt lại bộ lọc
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white border-t border-peach/30 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-peach text-white flex items-center justify-center">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-brown-dark">FOOD <span class="text-peach-dark">ĐY</span></span>
+                    </div>
+                    <p class="text-sm text-brown leading-relaxed">
+                        Nền tảng review và tìm kiếm quán ăn tại TP.HCM — nhẹ nhàng, ngon mắt, tối giản. Sản phẩm dự án Tin học cuối kì 1.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-heading font-semibold text-sm uppercase tracking-wider text-brown-dark mb-3">Nhóm FOOD ĐY — Lớp 11.3</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-cream text-brown-dark text-xs font-medium border border-peach/30">Hạ Anh</span>
+                        <span class="px-3 py-1 rounded-full bg-cream text-brown-dark text-xs font-medium border border-peach/30">Bảo Trân</span>
+                        <span class="px-3 py-1 rounded-full bg-cream text-brown-dark text-xs font-medium border border-peach/30">Phương Nghi</span>
+                        <span class="px-3 py-1 rounded-full bg-cream text-brown-dark text-xs font-medium border border-peach/30">Yến Nhi</span>
+                        <span class="px-3 py-1 rounded-full bg-cream text-brown-dark text-xs font-medium border border-peach/30">Chí Thành</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-heading font-semibold text-sm uppercase tracking-wider text-brown-dark mb-3">Liên hệ nhanh</h4>
+                    <div class="flex flex-wrap gap-2.5">
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cream hover:bg-peach hover:text-white text-brown-dark text-sm font-medium transition-colors border border-peach/30">
+                            <i class="fa-brands fa-facebook"></i> Facebook
+                        </a>
+                        <a href="mailto:fooddy.113@example.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cream hover:bg-peach hover:text-white text-brown-dark text-sm font-medium transition-colors border border-peach/30">
+                            <i class="fa-solid fa-envelope"></i> Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-peach/20 mt-8 pt-6 text-center text-xs text-brown">
+                © 2026 FOOD ĐY — Lớp 11.3. Tất cả dữ liệu yêu thích & bình luận được lưu cục bộ trên trình duyệt của bạn.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL CHI TIẾT QUÁN ĂN ================= -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3 sm:p-6">
+        <div class="modal-anim bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl border border-peach/30">
+            <!-- Header Image -->
+            <div class="relative h-56 sm:h-72 bg-cream overflow-hidden">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+                <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-brown-dark flex items-center justify-center shadow-md transition-colors" aria-label="Đóng">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <button id="modal-fav-btn" onclick="toggleFavoriteFromModal()" class="absolute top-4 left-4 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 hover:bg-white text-brown-dark text-sm font-medium shadow-md transition-colors">
+                    <i id="modal-fav-icon" class="fa-regular fa-heart text-peach-dark"></i>
+                    <span id="modal-fav-text">Lưu quán</span>
+                </button>
+                <div class="absolute bottom-4 left-5 right-5 text-white">
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="modal-cuisine-badge" class="px-2.5 py-0.5 rounded-full bg-peach text-white text-xs font-semibold"></span>
+                        <span id="modal-price-badge" class="px-2.5 py-0.5 rounded-full bg-white/25 backdrop-blur-sm text-white text-xs font-medium"></span>
+                    </div>
+                    <h2 id="modal-name" class="font-heading font-bold text-2xl sm:text-3xl leading-tight"></h2>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-5 sm:p-7 space-y-6">
+                <!-- Info Summary -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-peach/20">
+                    <div class="space-y-1.5">
+                        <p class="text-sm text-brown-dark flex items-start gap-2">
+                            <i class="fa-solid fa-location-dot text-peach-dark mt-1"></i>
+                            <span id="modal-address"></span>
+                        </p>
+                        <p class="text-sm text-brown-dark flex items-start gap-2">
+                            <i class="fa-solid fa-award text-peach-dark mt-1"></i>
+                            <span><strong class="font-medium">Best-seller:</strong> <span id="modal-bestseller"></span></span>
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-cream px-4 py-2.5 rounded-2xl border border-peach/30">
+                        <i class="fa-solid fa-star text-amber-400 text-xl"></i>
+                        <div>
+                            <div id="modal-rating-avg" class="font-heading font-bold text-lg leading-none text-brown-dark">4.8</div>
+                            <div id="modal-rating-count" class="text-[11px] text-brown">0 đánh giá</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <h3 class="font-heading font-semibold text-base text-brown-dark mb-1.5">Giới thiệu quán</h3>
+                    <p id="modal-desc" class="text-sm sm:text-base text-brown leading-relaxed"></p>
+                </div>
+
+                <!-- Space & Parking -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-cream/60 rounded-2xl p-4 border border-peach/20">
+                        <h4 class="font-heading font-semibold text-xs uppercase tracking-wider text-brown mb-2">
+                            <i class="fa-solid fa-chair text-peach-dark mr-1"></i> Không gian quán
+                        </h4>
+                        <div id="modal-spaces" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div class="bg-cream/60 rounded-2xl p-4 border border-peach/20">
+                        <h4 class="font-heading font-semibold text-xs uppercase tracking-wider text-brown mb-2">
+                            <i class="fa-solid fa-square-parking text-peach-dark mr-1"></i> Chỗ đậu xe
+                        </h4>
+                        <div id="modal-parking" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- Review Form -->
+                <div class="bg-cream-soft rounded-2xl p-5 border border-peach/30">
+                    <h3 class="font-heading font-bold text-base text-brown-dark mb-3">
+                        <i class="fa-regular fa-comment-dots text-peach-dark mr-1.5"></i> Chấm điểm & Viết đánh giá
+                    </h3>
+                    <form onsubmit="submitReview(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-medium text-brown mb-1.5">Chọn số sao của bạn</label>
+                            <div id="star-selector" class="flex items-center gap-1.5 text-2xl">
+                                <!-- Stars rendered dynamically -->
+                            </div>
+                        </div>
+                        <input id="review-author" type="text" required placeholder="Tên của bạn (vd: Minh Anh)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-peach/30 focus:border-peach-dark outline-none text-sm text-brown-dark">
+                        <textarea id="review-text" rows="2" required placeholder="Chia sẻ cảm nhận về món ăn, không gian, phục vụ..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-peach/30 focus:border-peach-dark outline-none text-sm text-brown-dark resize-none"></textarea>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-peach hover:bg-peach-dark text-white font-heading font-semibold text-sm transition-colors shadow-sm">
+                            Gửi đánh giá
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Reviews List -->
+                <div>
+                    <h3 class="font-heading font-bold text-base text-brown-dark mb-3">
+                        Bình luận từ cộng đồng (<span id="reviews-total">0</span>)
+                    </h3>
+                    <div id="modal-reviews-list" class="space-y-3">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL QUÁN ĂN YÊU THÍCH ================= -->
+    <div id="favorites-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-3 sm:p-6">
+        <div class="modal-anim bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl border border-peach/30">
+            <div class="flex items-center justify-between p-5 border-b border-peach/20">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-peach/20 text-peach-dark flex items-center justify-center">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-bold text-lg text-brown-dark leading-tight">Quán ăn yêu thích</h2>
+                        <p class="text-xs text-brown">Danh sách quán bạn đã lưu lại để ghé thử</p>
+                    </div>
+                </div>
+                <button onclick="closeFavoritesModal()" class="w-9 h-9 rounded-full bg-cream hover:bg-peach/20 text-brown-dark flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="favorites-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TOAST CONTAINER ================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        // ---------- CẤU HÌNH DANH MỤC ----------
+        const CATEGORIES = [
+            { id: 'home', label: 'Trang chủ', icon: 'fa-house' },
+            { id: 'vietnam', label: 'Việt Nam', title: 'Ẩm thực Việt Nam', desc: 'Cơm nhà, phở, bún và đặc sản 3 miền đậm đà bản sắc Việt', icon: 'fa-bowl-rice', img: 'https://images.unsplash.com/photo-1582878836629-29b7ad1cdc43?auto=format&fit=crop&w=600&q=80' },
+            { id: 'japan', label: 'Nhật Bản', title: 'Ẩm thực Nhật Bản', desc: 'Sushi, sashimi tươi sống, mì udon và tinh hoa xứ sở hoa anh đào', icon: 'fa-fish', img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80' },
+            { id: 'china', label: 'Trung Hoa', title: 'Ẩm thực Trung Hoa', desc: 'Dimsum, vịt quay Bắc Kinh và lẩu Hồng Kông trứ danh khu Chợ Lớn', icon: 'fa-fire-burner', img: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80' },
+            { id: 'korea', label: 'Hàn Quốc', title: 'Ẩm thực Hàn Quốc', desc: 'Thịt nướng BBQ, gà rán phô mai, tokbokki và mì cay chuẩn Hàn', icon: 'fa-pepper-hot', img: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80' },
+            { id: 'other', label: 'Ẩm thực khác', title: 'Ẩm thực khác', desc: 'Món Pháp, Ý, Thái Lan, Ấn Độ, bít tết Mỹ và thức ăn nhanh hấp dẫn', icon: 'fa-earth-asia', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80' }
+        ];
+
+        // Ảnh Unsplash theo từng nhóm ẩm thực (luôn đẹp, kèm fallback)
+        const IMAGES = {
+            viet1: 'https://images.unsplash.com/photo-1582878836629-29b7ad1cdc43?auto=format&fit=crop&w=800&q=80',
+            viet2: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80',
+            viet3: 'https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=800&q=80',
+            viet4: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+            jp1: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80',
+            jp2: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80',
+            jp3: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+            jp4: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=80',
+            cn1: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+            cn2: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80',
+            cn3: 'https://images.unsplash.com/photo-1526318896980-cf78c088247c?auto=format&fit=crop&w=800&q=80',
+            cn4: 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80',
+            kr1: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80',
+            kr2: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80',
+            kr3: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            kr4: 'https://images.unsplash.com/photo-1580651315530-69c8e0026377?auto=format&fit=crop&w=800&q=80',
+            ot1: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+            ot2: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80',
+            ot3: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=80',
+            ot4: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80'
+        };
+
+        // ---------- DỮ LIỆU ĐẦY ĐỦ 43 QUÁN ĂN (CHÍNH XÁC THEO FILE WEBSITE.PDF) ----------
+        const RESTAURANTS = [
+            // TRANG 1: ẨM THỰC VIỆT NAM (8 quán)
+            { id: 'vn-1', cuisine: 'vietnam', name: 'Quán Bụi (Quán Bụi Original)', address: '19 Ngô Văn Năm, Quận 1', district: 'Quận 1', desc: 'Không gian phong cách Indochine hoài cổ, phục vụ hơn 200 món ăn gia đình 3 miền Bắc – Trung – Nam.', bestSeller: 'Các món cơm nhà 3 miền', spaces: ['Hoài cổ', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.8, featured: true, img: IMAGES.viet2 },
+            { id: 'vn-2', cuisine: 'vietnam', name: 'Cơm Niêu Thiên Lý', address: '114-116 Dương Quang Đông, Quận 8', district: 'Quận 8', desc: 'Nổi tiếng với cơm niêu vỏ giòn rụm kết hợp cùng các món kho, canh đậm đà chuẩn vị cơm nhà.', bestSeller: 'Cơm niêu giòn, cá kho tộ', spaces: ['Ấm cúng', 'Trong nhà'], parking: ['Xe máy'], price: '70k–100k', baseRating: 4.6, featured: false, img: IMAGES.viet4 },
+            { id: 'vn-3', cuisine: 'vietnam', name: 'Cơm Ngon Sài Gòn', address: '44A Hậu Giang, Tân Sơn Nhất, TP.HCM', district: 'Nhiều chi nhánh', desc: 'Chuyên các món cơm và đồ ăn Việt Nam hương vị ngon, giá cả bình dân.', bestSeller: 'Cơm tấm, cơm gia đình', spaces: ['Mộc mạc', 'Trong nhà'], parking: ['Xe máy'], price: '25k–50k', baseRating: 4.3, featured: false, img: IMAGES.viet3 },
+            { id: 'vn-4', cuisine: 'vietnam', name: 'Cửu Long Quán Trần Xuân Hoà', address: '4 Trần Xuân Hoà, Quận 5', district: 'Quận 5', desc: 'Đồ ăn tươi ngon, nổi tiếng với các món hủ tiếu xào và món Việt truyền thống.', bestSeller: 'Hủ tiếu xào', spaces: ['Mộc mạc', 'Ngoài trời'], parking: ['Xe máy'], price: '50k–70k', baseRating: 4.4, featured: false, img: IMAGES.viet1 },
+            { id: 'vn-5', cuisine: 'vietnam', name: 'Cục Gạch Quán', address: '10 Đặng Tất, Quận 1', district: 'Quận 1', desc: 'Thiết kế mộc đậm chất quê hương Việt Nam, chuyên các món cơm nhà truyền thống (từng đón nhiều nhân vật nổi tiếng thế giới).', bestSeller: 'Cơm nhà truyền thống, đậu hũ chiên sả', spaces: ['Mộc mạc', 'Hoài cổ'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.8, featured: false, img: IMAGES.viet2 },
+            { id: 'vn-6', cuisine: 'vietnam', name: "Hai's Restaurant", address: '257 Lý Tự Trọng, Quận 1', district: 'Quận 1', desc: 'Không gian ấm cúng ngay trung tâm, nổi tiếng với món Việt truyền thống (phở, món cuốn, thịt nướng) và thực đơn chay đa dạng.', bestSeller: 'Phở, món cuốn, thực đơn chay', spaces: ['Ấm cúng', 'Trong nhà'], parking: ['Xe máy', 'Đặt xe'], price: '70k–100k', baseRating: 4.5, featured: false, img: IMAGES.viet1 },
+            { id: 'vn-7', cuisine: 'vietnam', name: 'Nhà hàng Khoái', address: '16 Lê Quý Đôn, Quận 3', district: 'Quận 3', desc: 'Chuyên các món đặc sản đậm đà hương vị biển Nha Trang và miền Trung giữa lòng Sài Gòn.', bestSeller: 'Nem nướng Nha Trang, bún cá', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.6, featured: false, img: IMAGES.viet3 },
+            { id: 'vn-8', cuisine: 'vietnam', name: 'Madame Lam', address: '10 Trần Ngọc Diện, An Khánh, TP. Thủ Đức', district: 'Thủ Đức', desc: 'Phở bò nước dùng trong ngọt thanh, bún bò kết hợp các món Việt hiện đại được chọn vào cẩm nang Michelin.', bestSeller: 'Phở bò, bún bò hiện đại', spaces: ['Sang trọng', 'Ngoài trời'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.9, featured: true, img: IMAGES.viet1 },
+
+            // TRANG 2: ẨM THỰC NHẬT BẢN (8 quán)
+            { id: 'jp-1', cuisine: 'japan', name: 'Tokyo Deli Sushi', address: '11 chi nhánh tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Thực đơn Nhật Bản đa dạng trong không gian hiện đại, phù hợp gặp gỡ bạn bè và gia đình.', bestSeller: 'Set sushi, cơm trộn', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.4, featured: false, img: IMAGES.jp1 },
+            { id: 'jp-2', cuisine: 'japan', name: 'Sushi Hokkaido Sachi', address: '12 chi nhánh tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Chuyên sushi và sashimi tươi sống, mọng nước chuẩn vị Nhật Bản.', bestSeller: 'Sashimi cá hồi, sushi tổng hợp', spaces: ['Sang trọng', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.8, featured: true, img: IMAGES.jp2 },
+            { id: 'jp-3', cuisine: 'japan', name: 'Marukame Udon', address: 'AEON MALL Tân Phú, 30 Tân Thắng, P. Sơn Kỳ, Tân Phú', district: 'Tân Phú', desc: 'Nổi bật với mô hình phục vụ mì udon tươi chuẩn Nhật kết hợp quầy tempura tự chọn.', bestSeller: 'Mì Udon bò, tempura tôm', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '50k–70k', baseRating: 4.6, featured: false, img: IMAGES.jp3 },
+            { id: 'jp-4', cuisine: 'japan', name: 'Sushi Tei', address: '4 chi nhánh tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Hướng đến trải nghiệm ẩm thực Nhật Bản hiện đại, chú trọng cách trình bày món tinh tế.', bestSeller: 'Sushi cuộn đặc biệt, sashimi', spaces: ['Sang trọng', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.7, featured: false, img: IMAGES.jp4 },
+            { id: 'jp-5', cuisine: 'japan', name: 'Ichihana Sushi', address: '69A Cao Thắng, Quận 3', district: 'Quận 3', desc: 'Kết hợp mô hình Omakase và buffet sushi, mang đến trải nghiệm thưởng thức món ăn đầu bếp làm tại chỗ.', bestSeller: 'Buffet sushi, Omakase', spaces: ['Ấm cúng', 'Sang trọng'], parking: ['Xe máy', 'Đặt xe'], price: '200k+', baseRating: 4.7, featured: false, img: IMAGES.jp1 },
+            { id: 'jp-6', cuisine: 'japan', name: 'Oedo Alley - Japanese Food Village', address: 'Tầng 5, Saigon Centre, 67 Lê Lợi, Quận 1', district: 'Quận 1', desc: 'Thiết kế theo mô hình phố ẩm thực Nhật Bản, tập hợp nhiều quầy hàng đặc sắc.', bestSeller: 'Ramen, takoyaki, sushi', spaces: ['Đường phố', 'Hiện đại'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.5, featured: false, img: IMAGES.jp3 },
+            { id: 'jp-7', cuisine: 'japan', name: 'Sushi Uraetei', address: '4 cơ sở tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Chuyên về sushi và các món Nhật Bản chất lượng trong không gian dễ chịu.', bestSeller: 'Sushi cá hồi, bento Nhật', spaces: ['Hiện đại', 'Ấm cúng'], parking: ['Xe máy'], price: '100k–200k', baseRating: 4.4, featured: false, img: IMAGES.jp2 },
+            { id: 'jp-8', cuisine: 'japan', name: 'Aniki - Japanese Restaurant', address: '112 Trần Khắc Chân, P. Tân Định, Quận 1', district: 'Quận 1', desc: 'Phong cách nhà hàng Nhật Bản ấm cúng, nổi bật với các món cơm, mì udon và không gian tinh tế.', bestSeller: 'Cơm Nhật, mì udon', spaces: ['Ấm cúng', 'Trong nhà'], parking: ['Xe máy'], price: '70k–100k', baseRating: 4.5, featured: false, img: IMAGES.jp4 },
+
+            // TRANG 3: ẨM THỰC TRUNG HOA (8 quán)
+            { id: 'cn-1', cuisine: 'china', name: 'Dim Tu Tac', address: '55 Đông Du, Bến Nghé, Quận 1', district: 'Quận 1', desc: 'Đạt danh hiệu Michelin Selected/Bib Gourmand. Bếp trưởng Quảng Đông mang đến hương vị chuẩn mực, tinh tế.', bestSeller: 'Há cảo tôm thủy tinh', spaces: ['Sang trọng', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.9, featured: true, img: IMAGES.cn1 },
+            { id: 'cn-2', cuisine: 'china', name: 'San Fu Lou', address: 'Tầng trệt AB Tower, 76A Lê Lai, Bến Thành, Quận 1', district: 'Quận 1', desc: 'Mô hình bếp mở độc đáo. Món ăn nấu lửa lớn chuẩn Quảng Đông nhưng giảm dầu mỡ tốt cho sức khỏe.', bestSeller: 'Gà quay giòn da sấy tỏi', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.7, featured: false, img: IMAGES.cn2 },
+            { id: 'cn-3', cuisine: 'china', name: 'Tân Hải Vân', address: '152 Nguyễn Trãi, Bến Thành, Quận 1', district: 'Quận 1', desc: 'Thương hiệu hơn 30 năm tuổi, menu đồ sộ hơn 200 món Quảng Đông và mở cửa xuyên đêm 24/7.', bestSeller: 'Vịt quay Bắc Kinh', spaces: ['Sang trọng', 'Hoài cổ'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.7, featured: false, img: IMAGES.cn4 },
+            { id: 'cn-4', cuisine: 'china', name: 'Shang Garden', address: '1A Tôn Thất Tùng, Phạm Ngũ Lão, Quận 1', district: 'Quận 1', desc: 'Phong cách cung đình cao cấp từ các đầu bếp bậc thầy Hồng Kông. Không gian sang trọng, yên tĩnh.', bestSeller: 'Bào ngư sốt dầu hào', spaces: ['Sang trọng', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.8, featured: false, img: IMAGES.cn3 },
+            { id: 'cn-5', cuisine: 'china', name: 'Lẩu Cá Dân Ích', address: '99 Châu Văn Liêm, P.14, Quận 5', district: 'Quận 5', desc: 'Quán lẩu gia truyền gần 50 năm tuổi, giữ nguyên nét hoài cổ với chiếc nồi cù lao đốt than kiểu Sài Gòn xưa.', bestSeller: 'Lẩu cá thập cẩm', spaces: ['Hoài cổ', 'Mộc mạc'], parking: ['Xe máy'], price: '100k–200k', baseRating: 4.6, featured: false, img: IMAGES.cn3 },
+            { id: 'cn-6', cuisine: 'china', name: 'Sik Dak Fook', address: '411 Trần Hưng Đạo B, P.14, Quận 5', district: 'Quận 5', desc: 'Không gian ngập tràn đèn neon phong cách Hồng Kông. Kết hợp hoàn hảo giữa buffet dimsum và lẩu chọn món.', bestSeller: 'Lẩu Hồng Kông hai ngăn', spaces: ['Hiện đại', 'Đường phố'], parking: ['Xe máy', 'Đặt xe'], price: '100k–200k', baseRating: 4.5, featured: false, img: IMAGES.cn2 },
+            { id: 'cn-7', cuisine: 'china', name: 'Baoz Dimsum', address: '82-88 Nguyễn Tri Phương, P.7, Quận 5', district: 'Quận 5', desc: '"Vua Dimsum" hiện đại và đông khách bậc nhất khu Chợ Lớn với thực đơn dimsum phong phú.', bestSeller: 'Bánh bao kim sa, há cảo', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.8, featured: false, img: IMAGES.cn1 },
+            { id: 'cn-8', cuisine: 'china', name: 'Yu Chu', address: 'Tầng 1 InterContinental Saigon, Góc Nguyễn Du & Lê Văn Hưu, Quận 1', district: 'Quận 1', desc: 'Nhà hàng chuẩn 5 sao, thực khách xem trực tiếp đầu bếp biểu diễn kéo mì và múa chảo qua quầy kính tương tác.', bestSeller: 'Mì kéo tay làm tại chỗ', spaces: ['Sang trọng', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.9, featured: false, img: IMAGES.cn4 },
+
+            // TRANG 4: ẨM THỰC HÀN QUỐC (8 quán)
+            { id: 'kr-1', cuisine: 'korea', name: 'Palsaik Hàn Quốc BBQ', address: '174 Hà Huy Tập, Phú Mỹ Hưng, Quận 7 (và 68-70 Đông Du, Quận 1)', district: 'Quận 7', desc: 'Phát triển theo mô hình fine dining, không gian sang trọng, hòa nhã.', bestSeller: 'Các loại bibimbap, BBQ 8 vị', spaces: ['Sang trọng', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.7, featured: false, img: IMAGES.kr3 },
+            { id: 'kr-2', cuisine: 'korea', name: 'CCC Korean Street Pub', address: '33/17 Quốc Hương, Thảo Điền, TP. Thủ Đức', district: 'Thủ Đức', desc: 'Concept quán nhậu lều giống phim tình cảm Hàn Quốc, trẻ trung và sôi động.', bestSeller: 'Thịt nướng, đồ nhậu Hàn Quốc', spaces: ['Đường phố', 'Ngoài trời'], parking: ['Xe máy', 'Đặt xe'], price: '100k–200k', baseRating: 4.6, featured: false, img: IMAGES.kr1 },
+            { id: 'kr-3', cuisine: 'korea', name: 'HANMAEUM BBQ', address: '45 Nguyễn Huệ, Quận 1', district: 'Quận 1', desc: 'Thu hút thực khách với bàn panchan đa dạng và những miếng thịt nướng thơm ngon.', bestSeller: 'Canh chả cá, bánh cơm trộn sốt Gochujang', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.8, featured: false, img: IMAGES.kr3 },
+            { id: 'kr-4', cuisine: 'korea', name: 'Hanuri Korean Fast food', address: '6 cơ sở tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Nổi tiếng với các món ăn vặt Hàn Quốc giá học sinh, sinh viên.', bestSeller: 'Tokbokki lắc phô mai, mì Hàn trộn', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy'], price: '25k–50k', baseRating: 4.5, featured: false, img: IMAGES.kr4 },
+            { id: 'kr-5', cuisine: 'korea', name: 'BHC Chicken', address: 'Lầu 3, Vincom Plaza Phan Văn Trị, Quận Gò Vấp', district: 'Gò Vấp', desc: 'Chuỗi gà nổi tiếng từ Hàn Quốc mang đến hương vị và không khí đậm chất Hàn.', bestSeller: 'Gà Bburinkle, phô mai viên', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '70k–100k', baseRating: 4.7, featured: false, img: IMAGES.kr2 },
+            { id: 'kr-6', cuisine: 'korea', name: 'Gogi House', address: 'Gần 25 chi nhánh tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Tập trung vào thịt nướng và lẩu Hàn Quốc với khẩu vị đậm đà hợp người Việt.', bestSeller: 'Ba chỉ sốt mật ong, lẩu bulgogi', spaces: ['Hiện đại', 'Ấm cúng'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.6, featured: false, img: IMAGES.kr3 },
+            { id: 'kr-7', cuisine: 'korea', name: 'Don Chicken', address: '11 chi nhánh tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Chuyên các món gà nướng, gà sốt đậm đà trong không gian rộng rãi thoải mái.', bestSeller: 'Gà nướng tỏi, mì tokbokki phô mai', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.5, featured: false, img: IMAGES.kr2 },
+            { id: 'kr-8', cuisine: 'korea', name: 'Mỳ cay Sasin', address: 'Khoảng 10 chi nhánh tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Hệ thống mì cay với nhiều loại nước dùng và 7 cấp độ cay tùy chọn.', bestSeller: 'Mì cay thập cẩm', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy'], price: '50k–70k', baseRating: 4.4, featured: false, img: IMAGES.kr4 },
+
+            // TRANG 5: ẨM THỰC KHÁC (11 quán)
+            { id: 'ot-1', cuisine: 'other', name: 'La Fontaine French Bistrot', address: '138 Lê Thánh Tôn, Quận 1', district: 'Quận 1', desc: 'Nằm trong hẻm nhỏ gần chợ Bến Thành, phục vụ món Pháp truyền thống với giá phải chăng.', bestSeller: 'Súp hành phô mai, bò hầm rượu vang Boeuf Bourguignon', spaces: ['Hoài cổ', 'Ấm cúng'], parking: ['Xe máy', 'Đặt xe'], price: '100k–200k', baseRating: 4.7, featured: false, img: IMAGES.ot1 },
+            { id: 'ot-2', cuisine: 'other', name: 'Bonjour Resto', address: '170 Nguyễn Văn Hưởng, Thảo Điền, TP. Thủ Đức', district: 'Thủ Đức', desc: 'Tinh thần bistrot Pháp cổ điển, yên tĩnh với bít tết, sườn cừu và thực đơn trưa set menu.', bestSeller: 'Bít tết, sườn cừu, súp kem khoai tây', spaces: ['Ấm cúng', 'Sang trọng'], parking: ['Xe máy', 'Ô-tô'], price: '100k–200k', baseRating: 4.6, featured: false, img: IMAGES.ot1 },
+            { id: 'ot-3', cuisine: 'other', name: 'Le Monde Steak', address: '150/35 Nguyễn Trãi, Quận 1', district: 'Quận 1', desc: 'Bít tết kiểu Pháp đã được gia giảm cho hợp khẩu vị người Việt, không gian trẻ trung.', bestSeller: 'Top Blade Steak, sườn cừu nướng', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Đặt xe'], price: '100k–200k', baseRating: 4.5, featured: false, img: IMAGES.ot1 },
+            { id: 'ot-4', cuisine: 'other', name: 'Chilli Thái', address: '163 Cô Giang, Quận 1', district: 'Quận 1', desc: 'Nhà hàng Thái Lan đậm đà hợp khẩu vị người Việt, đặc biệt là vị cay đặc trưng.', bestSeller: 'Gỏi xoài cá trê, súp tom yum', spaces: ['Hiện đại', 'Ấm cúng'], parking: ['Xe máy'], price: '100k–200k', baseRating: 4.6, featured: false, img: IMAGES.ot3 },
+            { id: 'ot-5', cuisine: 'other', name: 'Jollibee', address: 'Nhiều chi nhánh tại TP.HCM', district: 'Nhiều chi nhánh', desc: 'Thương hiệu thức ăn nhanh nổi tiếng với nước sốt chua ngọt đặc biệt.', bestSeller: 'Mì Ý, gà rán', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '25k–50k', baseRating: 4.5, featured: false, img: IMAGES.kr2 },
+            { id: 'ot-6', cuisine: 'other', name: "Al Fresco's", address: '5 Yersin, Bến Thành, Quận 1', district: 'Quận 1', desc: 'Nổi tiếng với các món Âu sang trọng và chất lượng.', bestSeller: 'Pizza phô mai, bò bít tết', spaces: ['Sang trọng', 'Ấm cúng'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.6, featured: false, img: IMAGES.ot2 },
+            { id: 'ot-7', cuisine: 'other', name: 'Nhà hàng Ấn Độ Nam Á', address: '232 Bùi Viện, Phạm Ngũ Lão, Quận 1', district: 'Quận 1', desc: 'Quán Ấn Độ lâu đời, chuẩn vị truyền thống, đậm đà gia vị Nam Á.', bestSeller: 'Chicken Tikka Masala, bánh mì Garlic Naan', spaces: ['Hoài cổ', 'Trong nhà'], parking: ['Xe máy', 'Đặt xe'], price: '100k–200k', baseRating: 4.7, featured: false, img: IMAGES.ot4 },
+            { id: 'ot-8', cuisine: 'other', name: 'Nhà hàng Ý (Pizza nướng lò củi)', address: '36 Nguyễn Huệ, Bến Nghé, Quận 1', district: 'Quận 1', desc: 'Nhà hàng Ý chuẩn vị địa phương, nổi tiếng với pizza nướng lò củi.', bestSeller: 'Pizza Margherita, mì Ý Crab Tagliolini', spaces: ['Sang trọng', 'Hiện đại'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.8, featured: false, img: IMAGES.ot2 },
+            { id: 'ot-9', cuisine: 'other', name: 'Nhà hàng Thái (Cao Thắng)', address: '06 Cao Thắng, Quận 3', district: 'Quận 3', desc: 'Không gian hiện đại, phục vụ món Thái đậm đà đủ vị chua cay mặn ngọt.', bestSeller: 'Súp Tom Yum Hải Sản, Pad Thai Tôm', spaces: ['Hiện đại', 'Trong nhà'], parking: ['Xe máy'], price: '100k–200k', baseRating: 4.5, featured: false, img: IMAGES.ot3 },
+            { id: 'ot-10', cuisine: 'other', name: 'Steakhouse Mỹ', address: '74 Hai Bà Trưng, Bến Nghé, Quận 1', district: 'Quận 1', desc: 'Nhà hàng bít tết Nam Mỹ cao cấp với thịt bò nhập khẩu nướng than hồng.', bestSeller: 'Ribeye Steak kèm sốt Chimichurri', spaces: ['Sang trọng', 'Trong nhà'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.9, featured: false, img: IMAGES.ot1 },
+            { id: 'ot-11', cuisine: 'other', name: 'Belgo - Belgian Craft Beer & Gastropub', address: '159 Nguyễn Văn Thủ, Đa Kao, Quận 1', district: 'Quận 1', desc: 'Quán phong cách Âu cổ điển, kết hợp bia thủ công Bỉ và món ăn truyền thống.', bestSeller: 'Vẹm hấp rượu vang trắng kèm khoai tây chiên', spaces: ['Hoài cổ', 'Ngoài trời'], parking: ['Xe máy', 'Ô-tô'], price: '200k+', baseRating: 4.7, featured: false, img: IMAGES.ot2 }
+        ];
+
+        // ---------- TRẠNG THÁI (STATE) & LOCALSTORAGE ----------
+        const STORAGE_FAV = 'fooddy_favorites_v1';
+        const STORAGE_REVIEWS = 'fooddy_reviews_v1';
+
+        let state = {
+            currentPage: 'home', // 'home' | 'all' | cuisine id
+            favorites: JSON.parse(localStorage.getItem(STORAGE_FAV) || '[]'),
+            reviews: JSON.parse(localStorage.getItem(STORAGE_REVIEWS) || '{}'),
+            activeRestaurantId: null,
+            selectedStars: 5
+        };
+
+        // ---------- HELPER FUNCTIONS ----------
+        function saveFavorites() {
+            localStorage.setItem(STORAGE_FAV, JSON.stringify(state.favorites));
+            updateFavBadge();
+        }
+
+        function saveReviews() {
+            localStorage.setItem(STORAGE_REVIEWS, JSON.stringify(state.reviews));
+        }
+
+        function updateFavBadge() {
+            document.getElementById('fav-count-badge').textContent = state.favorites.length;
+        }
+
+        function getRestaurantRating(r) {
+            const list = state.reviews[r.id] || [];
+            if (list.length === 0) return { avg: r.baseRating.toFixed(1), count: 0 };
+            const sum = list.reduce((acc, item) => acc + item.stars, 0);
+            // Tính trung bình có trọng số nhẹ với điểm nền để mượt hơn
+            const avg = ((r.baseRating * 2 + sum) / (2 + list.length)).toFixed(1);
+            return { avg, count: list.length };
+        }
+
+        function getCuisineLabel(id) {
+            const c = CATEGORIES.find(x => x.id === id);
+            return c ? c.label : 'Khác';
+        }
+
+        function getParkingIcon(type) {
+            if (type === 'Xe máy') return 'fa-motorcycle';
+            if (type === 'Ô-tô') return 'fa-car';
+            return 'fa-mobile-screen-button';
+        }
+
+        function handleImgError(img, label = 'FOOD ĐY') {
+            img.onerror = null;
+            const parent = img.parentElement;
+            img.style.display = 'none';
+            if (!parent.querySelector('.img-fallback')) {
+                const div = document.createElement('div');
+                div.className = 'img-fallback w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-peach/40 via-cream to-amber-100 text-brown-dark';
+                div.innerHTML = `<i class="fa-solid fa-utensils text-3xl text-peach-dark mb-1"></i><span class="text-xs font-heading font-semibold">${label}</span>`;
+                parent.appendChild(div);
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'success' ? 'bg-brown-dark text-white' : 'bg-peach-dark text-white';
+            toast.className = `toast-anim pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-lg text-sm font-medium ${bg}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check text-peach' : 'fa-heart'}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 2400);
+        }
+
+        // ---------- RENDER NAVIGATION ----------
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const html = CATEGORIES.map(cat => {
+                const isActive = state.currentPage === cat.id;
+                const cls = isActive
+                    ? 'bg-peach text-white shadow-sm'
+                    : 'text-brown-dark hover:bg-cream hover:text-peach-dark';
+                return `<button onclick="navigateTo('${cat.id}')" class="px-3.5 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-1.5 ${cls}">
+                    <i class="fa-solid ${cat.icon} text-xs"></i> ${cat.label}
+                </button>`;
+            }).join('');
+
+            desktopNav.innerHTML = html;
+
+            mobileMenu.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.currentPage === cat.id;
+                const cls = isActive
+                    ? 'bg-peach text-white'
+                    : 'text-brown-dark hover:bg-cream';
+                return `<button onclick="navigateTo('${cat.id}'); toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-colors flex items-center gap-3 ${cls}">
+                    <i class="fa-solid ${cat.icon} w-5 text-center"></i> ${cat.label}
+                </button>`;
+            }).join('');
+        }
+
+        function toggleMobileMenu(forceClose = false) {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            const willClose = forceClose || !menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', willClose);
+            icon.className = willClose ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        }
+
+        // ---------- NAVIGATION (SPA) ----------
+        function navigateTo(pageId, presetSearch = '') {
+            state.currentPage = pageId;
+            renderNavigation();
+
+            const viewHome = document.getElementById('view-home');
+            const viewList = document.getElementById('view-list');
+
+            if (pageId === 'home') {
+                viewHome.classList.remove('hidden');
+                viewList.classList.add('hidden');
+                renderHomeFeatured();
+            } else {
+                viewHome.classList.add('hidden');
+                viewList.classList.remove('hidden');
+
+                const cat = CATEGORIES.find(c => c.id === pageId);
+                document.getElementById('list-title').textContent = cat ? cat.title : 'Tất cả quán ăn tại TP.HCM';
+                document.getElementById('list-subtitle').textContent = cat ? cat.desc : 'Tìm kiếm và lọc trên toàn bộ 43 quán ăn từ 5 nền ẩm thực';
+
+                if (presetSearch) {
+                    document.getElementById('filter-search').value = presetSearch;
+                }
+                renderCuisineChips();
+                applyFilters();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCuisineChips() {
+            const container = document.getElementById('cuisine-chips');
+            const chips = [{ id: 'all', label: 'Tất cả' }, ...CATEGORIES.filter(c => c.id !== 'home')];
+            container.innerHTML = chips.map(c => {
+                const active = state.currentPage === c.id;
+                return `<button onclick="navigateTo('${c.id}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${active ? 'bg-brown-dark text-white border-brown-dark' : 'bg-cream/70 text-brown-dark border-peach/30 hover:bg-peach/20'}">${c.label}</button>`;
+            }).join('');
+        }
+
+        // ---------- HOME SECTIONS ----------
+        function renderHomeCategories() {
+            const grid = document.getElementById('home-categories-grid');
+            grid.innerHTML = CATEGORIES.filter(c => c.id !== 'home').map(cat => {
+                const count = RESTAURANTS.filter(r => r.cuisine === cat.id).length;
+                return `
+                <button onclick="navigateTo('${cat.id}')" class="group text-left bg-white rounded-2xl overflow-hidden shadow-sm border border-peach/25 card-hover focus:outline-none">
+                    <div class="relative h-28 sm:h-32 overflow-hidden bg-cream">
+                        <img src="${cat.img}" alt="${cat.label}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="handleImgError(this, '${cat.label}')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div>
+                        <span class="absolute bottom-2.5 left-3 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/90 text-peach-dark shadow-sm">
+                            <i class="fa-solid ${cat.icon} text-sm"></i>
+                        </span>
+                    </div>
+                    <div class="p-3.5">
+                        <h3 class="font-heading font-bold text-sm sm:text-base text-brown-dark group-hover:text-peach-dark transition-colors">${cat.label}</h3>
+                        <p class="text-xs text-brown mt-0.5">${count} quán ăn</p>
+                    </div>
+                </button>`;
+            }).join('');
+        }
+
+        function renderHomeFeatured() {
+            const grid = document.getElementById('home-featured-grid');
+            const featured = RESTAURANTS.filter(r => r.featured).slice(0, 4);
+            grid.innerHTML = featured.map(r => createRestaurantCardHTML(r)).join('');
+        }
+
+        function handleHomeSearch(e) {
+            e.preventDefault();
+            const q = document.getElementById('home-search-input').value.trim();
+            navigateTo('all', q);
+        }
+
+        function quickSearch(keyword) {
+            navigateTo('all', keyword);
+        }
+
+        // ---------- RESTAURANT CARD ----------
+        function createRestaurantCardHTML(r) {
+            const isFav = state.favorites.includes(r.id);
+            const rating = getRestaurantRating(r);
+
+            return `
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-peach/25 flex flex-col card-hover">
+                <div class="relative h-44 overflow-hidden bg-cream cursor-pointer" onclick="openDetailModal('${r.id}')">
+                    <img src="${r.img}" alt="${r.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" onerror="handleImgError(this, '${getCuisineLabel(r.cuisine)}')">
+                    <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-brown-dark text-[11px] font-semibold shadow-sm">
+                        ${getCuisineLabel(r.cuisine)}
+                    </span>
+                    <button onclick="event.stopPropagation(); toggleFavorite('${r.id}')" aria-label="Lưu yêu thích" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm transition-transform active:scale-90">
+                        <i class="${isFav ? 'fa-solid text-red-500' : 'fa-regular text-brown-dark'} fa-heart text-base"></i>
+                    </button>
+                    <div class="absolute bottom-2.5 left-3 flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/60 text-white text-xs font-medium backdrop-blur-sm">
+                        <i class="fa-solid fa-star text-amber-400 text-[11px]"></i>
+                        <span>${rating.avg}</span>
+                    </div>
+                    <div class="absolute bottom-2.5 right-3 px-2.5 py-0.5 rounded-full bg-peach text-white text-[11px] font-semibold shadow-sm">
+                        ${r.price}
+                    </div>
+                </div>
+
+                <div class="p-4 flex-1 flex flex-col cursor-pointer" onclick="openDetailModal('${r.id}')">
+                    <h3 class="font-heading font-bold text-base text-brown-dark line-clamp-1 mb-1">${r.name}</h3>
+                    <p class="text-xs text-brown flex items-start gap-1.5 mb-2 line-clamp-1">
+                        <i class="fa-solid fa-location-dot text-peach-dark mt-0.5"></i>
+                        <span>${r.address}</span>
+                    </p>
+                    <p class="text-xs text-brown-dark/80 bg-cream/70 rounded-lg px-2.5 py-1.5 mb-3 line-clamp-1">
+                        <strong class="text-peach-dark">Best-seller:</strong> ${r.bestSeller}
+                    </p>
+
+                    <div class="mt-auto pt-2 border-t border-peach/15 space-y-2">
+                        <div class="flex flex-wrap gap-1">
+                            ${r.spaces.map(s => `<span class="px-2 py-0.5 rounded-md bg-cream text-brown text-[10px] font-medium">${s}</span>`).join('')}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] text-brown">
+                            ${r.parking.map(p => `<span class="inline-flex items-center gap-1"><i class="fa-solid ${getParkingIcon(p)} text-peach-dark"></i>${p}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            </article>`;
+        }
+
+        // ---------- LỌC DỮ LIỆU (LOGIC AND) ----------
+        function applyFilters() {
+            const search = document.getElementById('filter-search').value.trim().toLowerCase();
+            const district = document.getElementById('filter-district').value;
+            const price = document.getElementById('filter-price').value;
+            const space = document.getElementById('filter-space').value;
+
+            const filtered = RESTAURANTS.filter(r => {
+                // 1. Nền ẩm thực
+                const matchCuisine = state.currentPage === 'all' || r.cuisine === state.currentPage;
+                // 2. Tìm kiếm tên, địa chỉ, món best-seller
+                const matchSearch = !search ||
+                    r.name.toLowerCase().includes(search) ||
+                    r.address.toLowerCase().includes(search) ||
+                    r.bestSeller.toLowerCase().includes(search) ||
+                    r.desc.toLowerCase().includes(search);
+                // 3. Quận
+                const matchDistrict = district === 'all' || r.district === district || r.address.toLowerCase().includes(district.toLowerCase());
+                // 4. Mức giá
+                const matchPrice = price === 'all' || r.price === price;
+                // 5. Không gian
+                const matchSpace = space === 'all' || r.spaces.includes(space);
+
+                // Kết hợp tất cả bằng logic AND
+                return matchCuisine && matchSearch && matchDistrict && matchPrice && matchSpace;
+            });
+
+            document.getElementById('list-result-count').textContent = filtered.length;
+            const grid = document.getElementById('restaurant-grid');
+            const empty = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(r => createRestaurantCardHTML(r)).join('');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-district').value = 'all';
+            document.getElementById('filter-price').value = 'all';
+            document.getElementById('filter-space').value = 'all';
+            applyFilters();
+        }
+
+        // ---------- YÊU THÍCH (FAVORITES) ----------
+        function toggleFavorite(id) {
+            const idx = state.favorites.indexOf(id);
+            const r = RESTAURANTS.find(x => x.id === id);
+            if (idx === -1) {
+                state.favorites.push(id);
+                showToast(`Đã lưu "${r.name}" vào yêu thích`, 'fav');
+            } else {
+                state.favorites.splice(idx, 1);
+                showToast(`Đã bỏ lưu "${r.name}"`);
+            }
+            saveFavorites();
+
+            // Cập nhật lại UI hiện tại
+            if (state.currentPage === 'home') renderHomeFeatured();
+            else applyFilters();
+
+            if (state.activeRestaurantId === id) updateModalFavBtn(id);
+            if (!document.getElementById('favorites-modal').classList.contains('hidden')) renderFavoritesList();
+        }
+
+        function toggleFavoriteFromModal() {
+            if (state.activeRestaurantId) toggleFavorite(state.activeRestaurantId);
+        }
+
+        function updateModalFavBtn(id) {
+            const isFav = state.favorites.includes(id);
+            document.getElementById('modal-fav-icon').className = isFav ? 'fa-solid fa-heart text-red-500' : 'fa-regular fa-heart text-peach-dark';
+            document.getElementById('modal-fav-text').textContent = isFav ? 'Đã yêu thích' : 'Lưu quán';
+        }
+
+        function openFavoritesModal() {
+            renderFavoritesList();
+            const modal = document.getElementById('favorites-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFavoritesModal() {
+            const modal = document.getElementById('favorites-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderFavoritesList() {
+            const list = document.getElementById('favorites-list');
+            const favRestaurants = RESTAURANTS.filter(r => state.favorites.includes(r.id));
+
+            if (favRestaurants.length === 0) {
+                list.innerHTML = `
+                <div class="text-center py-10">
+                    <i class="fa-regular fa-heart text-4xl text-peach/60 mb-3"></i>
+                    <p class="font-heading font-semibold text-brown-dark mb-1">Chưa có quán yêu thích nào</p>
+                    <p class="text-xs text-brown">Nhấn biểu tượng trái tim trên thẻ quán để lưu lại những nơi bạn muốn ghé nhé!</p>
+                </div>`;
+                return;
+            }
+
+            list.innerHTML = favRestaurants.map(r => `
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-cream/60 border border-peach/25">
+                    <img src="${r.img}" alt="${r.name}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0 cursor-pointer" onclick="closeFavoritesModal(); openDetailModal('${r.id}')" onerror="handleImgError(this, '')">
+                    <div class="flex-1 min-w-0 cursor-pointer" onclick="closeFavoritesModal(); openDetailModal('${r.id}')">
+                        <h4 class="font-heading font-bold text-sm text-brown-dark truncate">${r.name}</h4>
+                        <p class="text-xs text-brown truncate">${r.address}</p>
+                        <span class="inline-block mt-1 text-[11px] font-medium text-peach-dark">${getCuisineLabel(r.cuisine)} • ${r.price}</span>
+                    </div>
+                    <button onclick="toggleFavorite('${r.id}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-red-50 text-red-500 border border-red-200 text-xs font-medium transition-colors">
+                        Bỏ lưu
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ---------- MODAL CHI TIẾT & ĐÁNH GIÁ 5 SAO ----------
+        function openDetailModal(id) {
+            const r = RESTAURANTS.find(x => x.id === id);
+            if (!r) return;
+            state.activeRestaurantId = id;
+            state.selectedStars = 5;
+
+            const img = document.getElementById('modal-img');
+            img.style.display = '';
+            const oldFallback = img.parentElement.querySelector('.img-fallback');
+            if (oldFallback) oldFallback.remove();
+            img.src = r.img;
+            img.alt = r.name;
+            img.onerror = () => handleImgError(img, getCuisineLabel(r.cuisine));
+
+            document.getElementById('modal-cuisine-badge').textContent = getCuisineLabel(r.cuisine);
+            document.getElementById('modal-price-badge').textContent = r.price;
+            document.getElementById('modal-name').textContent = r.name;
+            document.getElementById('modal-address').textContent = r.address;
+            document.getElementById('modal-bestseller').textContent = r.bestSeller;
+            document.getElementById('modal-desc').textContent = r.desc;
+
+            document.getElementById('modal-spaces').innerHTML = r.spaces.map(s =>
+                `<span class="px-3 py-1 rounded-lg bg-white text-brown-dark text-xs font-medium border border-peach/25">${s}</span>`
+            ).join('');
+
+            document.getElementById('modal-parking').innerHTML = r.parking.map(p =>
+                `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white text-brown-dark text-xs font-medium border border-peach/25"><i class="fa-solid ${getParkingIcon(p)} text-peach-dark"></i>${p}</span>`
+            ).join('');
+
+            updateModalFavBtn(id);
+            renderStarSelector();
+            renderModalReviews(id);
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.activeRestaurantId = null;
+        }
+
+        function renderStarSelector() {
+            const container = document.getElementById('star-selector');
+            container.innerHTML = [1, 2, 3, 4, 5].map(num => `
+                <button type="button" onclick="setStars(${num})" class="focus:outline-none transition-transform hover:scale-110">
+                    <i class="${num <= state.selectedStars ? 'fa-solid text-amber-400' : 'fa-regular text-peach/60'} fa-star"></i>
+                </button>
+            `).join('');
+        }
+
+        function setStars(num) {
+            state.selectedStars = num;
+            renderStarSelector();
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const id = state.activeRestaurantId;
+            if (!id) return;
+
+            const author = document.getElementById('review-author').value.trim();
+            const text = document.getElementById('review-text').value.trim();
+            if (!author || !text) return;
+
+            if (!state.reviews[id]) state.reviews[id] = [];
+            state.reviews[id].unshift({
+                author,
+                text,
+                stars: state.selectedStars,
+                date: new Date().toLocaleDateString('vi-VN')
+            });
+
+            saveReviews();
+            document.getElementById('review-author').value = '';
+            document.getElementById('review-text').value = '';
+            state.selectedStars = 5;
+            renderStarSelector();
+            renderModalReviews(id);
+
+            // Cập nhật điểm trên thẻ quán phía sau
+            if (state.currentPage === 'home') renderHomeFeatured();
+            else applyFilters();
+
+            showToast('Cảm ơn bạn đã gửi đánh giá!');
+        }
+
+        function renderModalReviews(id) {
+            const r = RESTAURANTS.find(x => x.id === id);
+            const rating = getRestaurantRating(r);
+            document.getElementById('modal-rating-avg').textContent = rating.avg;
+            document.getElementById('modal-rating-count').textContent = `${rating.count} đánh giá mới`;
+
+            const list = state.reviews[id] || [];
+            document.getElementById('reviews-total').textContent = list.length;
+
+            const container = document.getElementById('modal-reviews-list');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-sm text-brown bg-cream/50 rounded-xl p-4 text-center">Chưa có bình luận nào. Hãy là người đầu tiên đánh giá quán nhé!</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => `
+                <div class="bg-white rounded-2xl p-4 border border-peach/20 shadow-sm">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-peach/25 text-brown-dark font-heading font-bold text-xs flex items-center justify-center">
+                                ${item.author.charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                                <div class="font-medium text-sm text-brown-dark leading-tight">${escapeHtml(item.author)}</div>
+                                <div class="text-[11px] text-brown">${item.date}</div>
+                            </div>
+                        </div>
+                        <div class="text-amber-400 text-xs">
+                            ${Array.from({ length: 5 }, (_, i) => `<i class="${i < item.stars ? 'fa-solid' : 'fa-regular text-peach/40'} fa-star"></i>`).join('')}
+                        </div>
+                    </div>
+                    <p class="text-sm text-brown-dark/90 leading-relaxed pl-10">${escapeHtml(item.text)}</p>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // Đóng modal khi click ra ngoài
+        document.getElementById('detail-modal').addEventListener('click', e => {
+            if (e.target.id === 'detail-modal') closeDetailModal();
+        });
+        document.getElementById('favorites-modal').addEventListener('click', e => {
+            if (e.target.id === 'favorites-modal') closeFavoritesModal();
+        });
+
+        // ---------- KHỞI TẠO ----------
+        window.onload = function () {
+            updateFavBadge();
+            renderNavigation();
+            renderHomeCategories();
+            renderHomeFeatured();
+        };
+    </script>
+</body>
+</html>
